@@ -24,6 +24,7 @@ def drop_apple():
     apple.goto(apple.xcor(), ground_height)
 
 def draw_letter():
+    drawer.color("white")
     drawer.write("A", font=("Arial", 74, "bold"))
 
 
