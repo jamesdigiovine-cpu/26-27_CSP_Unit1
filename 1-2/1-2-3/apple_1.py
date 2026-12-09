@@ -1,5 +1,6 @@
 import turtle as trtl
 
+drawer = trtl.Turtle()
 #-----setup-----
 apple_image = "apple.gif" # Store the file name of your shape
 
@@ -15,13 +16,16 @@ apple = trtl.Turtle()
 # given a turtle, set that turtle to be shaped by the image file
 def draw_apple(active_apple):
   active_apple.shape(apple_image)
+  draw_letter()
   wn.update()
 
 
 def drop_apple():
     apple.goto(apple.xcor(), ground_height)
 
-print("a")color("black")
+def draw_letter():
+    drawer.write("A", font=("Arial", 74, "bold"))
+
 
 #-----function calls-----
 draw_apple(apple)
