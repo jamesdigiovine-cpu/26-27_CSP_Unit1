@@ -21,6 +21,7 @@ def draw_apple(active_apple):
 def drop_apple():
     apple.goto(apple.xcor(), ground_height)
 
+print("a")color("black")
 
 #-----function calls-----
 draw_apple(apple)
