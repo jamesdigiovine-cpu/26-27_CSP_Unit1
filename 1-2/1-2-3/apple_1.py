@@ -15,7 +15,8 @@ ground_height = -150
 apple = trtl.Turtle()
 
 
-letter_list = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M","N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"]
+letter_list = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M","N", "O",
+               "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"]
 
 
 current_letter = "S"
@@ -30,22 +31,31 @@ def reset_apple(active_apple):
     # Check if there are letters in the list
     if(len(letter_list) != 0):
         # Move to a new random location
-        active_apple.goto(rand.randine(-400, 400), rand.randing(200, 400))
+        active_apple.goto(rand.randint(-400, 400), rand.randint(200, 400))
         # Change the letter
         draw_apple(active_apple, current_letter)
 
 
 # given a turtle, set that turtle to be shaped by the image file
-def draw_apple(active_apple):
+def draw_apple(active_apple, current_letter):
   active_apple.shape(apple_image)
-  draw_letter("A")
+  active_apple.showturtle()
+  draw_letter(current_letter)
   wn.update()
 
-
 def drop_apple():
+    # Watch the apple drop
+    wn.tracer(True)
+    # Drop to the ground
     apple.goto(apple.xcor(), ground_height)
+    # Clear the letter
     drawer.clear()
+    # Hide the turtle
     apple.hideturtle()
+    # Don't show the apple reset
+    wn.tracer(False)
+    # Reset the apple
+    reset_apple(apple)
 
 def draw_letter(current_letter):
     drawer.color("white")
@@ -53,7 +63,7 @@ def draw_letter(current_letter):
 
 
 #-----function calls-----
-draw_apple(apple)
+draw_apple(apple,current_letter)
 
 wn.onkeypress(drop_apple, "a")
 
