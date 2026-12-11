@@ -39,6 +39,9 @@ def reset_apple(active_apple):
         active_apple.goto(rand.randint(-400, 400), rand.randint(200, 400))
         # Change the letter
         current_letter = letter_list.pop()
+
+        current_letter = rand.randint(letter_list)
+
         draw_apple(active_apple, current_letter)
 
 
