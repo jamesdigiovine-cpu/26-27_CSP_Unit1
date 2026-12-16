@@ -1,34 +1,43 @@
 import turtle as trtl
 
-wall_maker = trtl.Turtle()
-wall_maker.left(90)
-wall_maker.pensize(6)
+# Setup Turtles
+maze_drawer = trtl.Turtle()
+maze_drawer.left(90)
+maze_drawer.pensize(5)
 
 # Defaults
-num_walls = 30
-wall_length = 25
-increment = 25
+num_walls = 25
+wall_length = 15
+increment = 15
+
+# Functions
+def draw_door():
+    maze_drawer.penup()
+    maze_drawer.forward(increment * 2)
+    maze_drawer.pendown()
+
+
 
 for steps in range(num_walls):
-    # Increment wall-length
+    # increment wall-length
     wall_length += increment
 
+    if steps > 4:
+        # draw to the start of door
+        maze_drawer.forward(10)
 
-    wall_maker.forward(wall_length)
+        # Draw the door
+        draw_door()
 
-    # Draw Door
-    wall_maker.penup()
-    wall_maker.forward(increment * 2)
-    wall_maker.pendown()
-    # Draw the rest of the door
-    wall_maker.forward(wall_length - 10 - (increment*2))
-else:
-    wall_maker.forward(wall_length)
+        # Draw the rest of the wall
+        maze_drawer.forward(wall_length - 10 - (increment*2))
+    else:
+        maze_drawer.forward(wall_length)
 
-# Turn wall_maker left for next wall
- wall_maker.left(90)
+    # Turn maze_drawer left for next wall
+    maze_drawer.left(90)
 
-wall_maker.hideturtle()
+maze_drawer.hideturtle()
 
 wn = trtl.Screen()
 wn.mainloop()
