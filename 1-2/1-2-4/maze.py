@@ -5,6 +5,11 @@ import random as rand
 maze_drawer = trtl.Turtle()
 maze_drawer.left(90)
 maze_drawer.pensize(5)
+maze_drawer.speed(0)
+
+maze_runner = trtl.Turtle()
+maze_runner.penup()
+maze_runner.goto(-40, -40)
 
 # Defaults
 num_walls = 25
@@ -24,6 +29,19 @@ def draw_barrier(distance):
     maze_drawer.forward(increment * 2)
     maze_drawer.backward(increment * 2)
     maze_drawer.right(90)
+
+def up():
+    maze_runner.setheading(90)
+    maze_runner.forward(2)
+def down():
+    maze_runner.setheading(270)
+    maze_runner.forward(2)
+def left():
+    maze_runner.setheading(180)
+    maze_runner.forward(2)
+def right():
+    maze_runner.setheading(0)
+    maze_runner.forward(2)
 
 for steps in range(num_walls):
     # increment wall-length
@@ -61,8 +79,7 @@ for steps in range(num_walls):
             # Draw the rest of the wall
             maze_drawer.forward(wall_length - door_start - (increment * 2))
 
-    else:
-        maze_drawer.forward(wall_length)
+
 
     # Turn maze_drawer left for next wall
     maze_drawer.left(90)
@@ -70,6 +87,14 @@ for steps in range(num_walls):
 maze_drawer.hideturtle()
 
 wn = trtl.Screen()
+wn.onkeypress(up, "w")
+wn.onkeypress(left, "a")
+wn.onkeypress(down, "s")
+wn.onkeypress(right, "d")
+
+# Watches for event to respond to
+wn.listen()
+
 wn.mainloop()
 
 
